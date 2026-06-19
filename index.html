@@ -13,14 +13,12 @@
     --text: #2C2925;
     --text-muted: #8A857E;
     --accent: #2D6A4F;
-    --accent-light: #EDF5F0;
     --bubble-james: #2D6A4F;
     --bubble-wife: #6B5B95;
+    --bubble-ai: #1a1a2e;
     --bubble-theirs: #E8E4DF;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     font-family: 'DM Sans', sans-serif;
     background: var(--bg);
@@ -28,263 +26,161 @@
     line-height: 1.5;
     min-height: 100vh;
   }
-
-  .page {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 3rem;
-  }
+  .page { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
 
   header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
+    text-align: center; margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
   }
   header .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.5rem;
   }
   header h1 {
-    font-family: 'Fraunces', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.25rem;
+    font-family: 'Fraunces', serif; font-size: 2rem;
+    font-weight: 700; margin-bottom: 0.25rem;
   }
-  header .dates {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-  }
+  header .dates { font-size: 0.95rem; color: var(--text-muted); }
 
   .table-section h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
+    font-family: 'Fraunces', serif; font-size: 1.25rem;
+    font-weight: 600; margin-bottom: 1rem;
   }
   .table-wrap {
-    overflow-x: auto;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    overflow-x: auto; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface);
     margin-bottom: 2.5rem;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-    min-width: 760px;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 760px; }
   thead th {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 600;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 0.85rem 1rem;
-    text-align: left;
-    white-space: nowrap;
+    background: var(--accent); color: #fff; font-weight: 600;
+    font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 0.85rem 1rem;
+    text-align: left; white-space: nowrap;
   }
   thead th:first-child { border-radius: 11px 0 0 0; }
   thead th:last-child { border-radius: 0 11px 0 0; }
   tbody td {
-    padding: 1rem;
-    vertical-align: top;
+    padding: 1rem; vertical-align: top;
     border-bottom: 1px solid var(--border);
   }
   tbody tr:last-child td { border-bottom: none; }
-  .mode-label {
-    font-weight: 700;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 0.15rem;
-  }
+  .mode-label { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.15rem; }
   .mode-sub { font-size: 0.8rem; color: var(--text-muted); }
   .cost { font-weight: 700; font-size: 1rem; color: var(--accent); }
   .cost-sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
   .tip { margin-bottom: 0.5rem; }
   .tip:last-child { margin-bottom: 0; }
   .tip strong { color: var(--text); }
-  td a {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px dashed var(--accent);
-  }
+  td a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
   td a:hover { border-bottom-style: solid; }
 
   /* Chat */
   .chat-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    height: 520px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column; height: 560px;
   }
   .chat-header {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
   }
-  .chat-header h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.15rem;
-    font-weight: 600;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .status-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-    background: #FF9800;
-  }
-  .status-text {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
+  .chat-header h2 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600; }
+  .header-right { display: flex; align-items: center; gap: 0.75rem; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #FF9800; }
+  .status-text { font-size: 0.75rem; color: var(--text-muted); }
   .name-picker { display: flex; gap: 0.35rem; }
   .name-btn {
-    padding: 0.3rem 0.75rem;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: transparent;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
+    padding: 0.3rem 0.75rem; border-radius: 20px;
+    border: 1.5px solid var(--border); background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    font-weight: 600; cursor: pointer; transition: all 0.15s;
     color: var(--text-muted);
   }
-  .name-btn.active-james {
-    background: var(--bubble-james);
-    border-color: var(--bubble-james);
-    color: #fff;
-  }
-  .name-btn.active-wife {
-    background: var(--bubble-wife);
-    border-color: var(--bubble-wife);
-    color: #fff;
-  }
+  .name-btn.active-james { background: var(--bubble-james); border-color: var(--bubble-james); color: #fff; }
+  .name-btn.active-wife { background: var(--bubble-wife); border-color: var(--bubble-wife); color: #fff; }
   .chat-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 1rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+    flex: 1; overflow-y: auto; padding: 1rem 1.25rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
   }
   .msg {
-    max-width: 75%;
-    padding: 0.65rem 0.9rem;
-    border-radius: 16px;
-    font-size: 0.875rem;
-    line-height: 1.45;
-    word-wrap: break-word;
+    max-width: 75%; padding: 0.65rem 0.9rem;
+    border-radius: 16px; font-size: 0.875rem;
+    line-height: 1.45; word-wrap: break-word;
   }
-  .msg .msg-meta {
-    font-size: 0.7rem;
-    margin-top: 0.25rem;
-  }
-  .msg-sender {
-    font-weight: 600;
-    font-size: 0.75rem;
-    margin-bottom: 0.15rem;
-  }
-  .msg.mine {
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-    color: #fff;
-  }
+  .msg .msg-meta { font-size: 0.7rem; margin-top: 0.25rem; }
+  .msg-sender { font-weight: 600; font-size: 0.75rem; margin-bottom: 0.15rem; }
+  .msg.mine { align-self: flex-end; border-bottom-right-radius: 4px; color: #fff; }
   .msg.mine .msg-meta { color: rgba(255,255,255,0.65); }
   .msg.mine.james { background: var(--bubble-james); }
   .msg.mine.wife { background: var(--bubble-wife); }
-  .msg.theirs {
-    background: var(--bubble-theirs);
-    color: var(--text);
-    align-self: flex-start;
-    border-bottom-left-radius: 4px;
-  }
+  .msg.theirs { background: var(--bubble-theirs); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
   .msg.theirs .msg-meta { color: var(--text-muted); }
+  .msg.ai-msg {
+    align-self: flex-start; background: var(--bubble-ai);
+    color: #e0e0e0; border-bottom-left-radius: 4px;
+    max-width: 85%; border: 1px solid #2a2a4a;
+  }
+  .msg.ai-msg .msg-sender { color: #a78bfa; }
+  .msg.ai-msg .msg-meta { color: rgba(255,255,255,0.4); }
+  .msg.ai-msg .ai-content { white-space: pre-wrap; }
   .chat-input-row {
-    padding: 0.75rem 1rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    gap: 0.5rem;
-    background: var(--bg);
+    padding: 0.75rem 1rem; border-top: 1px solid var(--border);
+    display: flex; gap: 0.5rem; background: var(--bg); align-items: center;
   }
   .chat-input-row input {
-    flex: 1;
-    border: 1.5px solid var(--border);
-    border-radius: 24px;
-    padding: 0.6rem 1rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.875rem;
-    outline: none;
-    background: var(--surface);
-    transition: border-color 0.15s;
+    flex: 1; border: 1.5px solid var(--border); border-radius: 24px;
+    padding: 0.6rem 1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; outline: none; background: var(--surface);
   }
   .chat-input-row input:focus { border-color: var(--accent); }
-  .chat-input-row button {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 24px;
-    padding: 0 1.25rem;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: opacity 0.15s;
+  .btn-send, .btn-ai {
+    border: none; border-radius: 24px; padding: 0.55rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.8rem; cursor: pointer; transition: opacity 0.15s;
+    white-space: nowrap;
   }
-  .chat-input-row button:hover { opacity: 0.85; }
-  .chat-input-row button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-send { background: var(--accent); color: #fff; }
+  .btn-ai { background: var(--bubble-ai); color: #e0e0e0; }
+  .btn-send:hover, .btn-ai:hover { opacity: 0.85; }
+  .btn-send:disabled, .btn-ai:disabled { opacity: 0.4; cursor: not-allowed; }
+  .typing-indicator {
+    align-self: flex-start; padding: 0.65rem 0.9rem;
+    background: var(--bubble-ai); border-radius: 16px;
+    border-bottom-left-radius: 4px; display: none;
+    gap: 4px; align-items: center; border: 1px solid #2a2a4a;
+  }
+  .typing-indicator.visible { display: flex; }
+  .typing-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #a78bfa; opacity: 0.4;
+    animation: blink 1.4s infinite both;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100% { opacity: 0.4; } 40% { opacity: 1; } }
+  .conn-error {
+    background: #FFF3E0; color: #E65100;
+    padding: 0.6rem 1rem; font-size: 0.8rem;
+    text-align: center; border-bottom: 1px solid #FFE0B2; display: none;
+  }
   .empty-state {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin: auto;
-    padding: 2rem;
+    text-align: center; color: var(--text-muted);
+    font-size: 0.9rem; margin: auto; padding: 2rem;
   }
   .empty-state .icon { font-size: 2rem; margin-bottom: 0.5rem; }
-
-  .conn-error {
-    background: #FFF3E0;
-    color: #E65100;
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
-    text-align: center;
-    border-bottom: 1px solid #FFE0B2;
-  }
-
   @media (max-width: 640px) {
     .page { padding: 1.25rem 1rem 2rem; }
     header h1 { font-size: 1.5rem; }
-    .chat-section { height: 440px; }
-    .msg { max-width: 85%; }
+    .chat-section { height: 480px; }
+    .msg, .msg.ai-msg { max-width: 90%; }
+    .btn-send, .btn-ai { padding: 0.55rem 0.75rem; font-size: 0.75rem; }
   }
 </style>
 </head>
 <body>
 <div class="page">
-
   <header>
     <div class="eyebrow">Family Trip · 5 Passengers</div>
     <h1>Ipoh, December 2026</h1>
@@ -295,63 +191,35 @@
     <h2>Journey Comparison</h2>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Transport</th>
-            <th>Cost (Round-Trip)</th>
-            <th>Travel Time</th>
-            <th>Booking Links</th>
-            <th>Tips & Timing</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Transport</th><th>Cost (Round-Trip)</th><th>Travel Time</th><th>Booking Links</th><th>Tips & Timing</th></tr></thead>
         <tbody>
           <tr>
             <td><div class="mode-label">✈️ Flights (Scoot)</div></td>
-            <td>
-              <div class="cost">SGD 1,540</div>
-              <div class="cost-sub">~SGD 308/pax</div>
-            </td>
+            <td><div class="cost">SGD 1,540</div><div class="cost-sub">~SGD 308/pax</div></td>
             <td>1h 15m<br><span class="cost-sub">Excludes ~2.5h airport transit</span></td>
             <td><a href="https://www.google.com/travel/flights" target="_blank">Google Flights</a></td>
             <td>
-              <div class="tip"><strong>Schedule:</strong> Wed Dec 16 (11am) → Return Wed Dec 30 (Midday). Perfect for standard hotel check-in/out.</div>
-              <div class="tip"><strong>Baggage:</strong> Budget buffer for checked baggage add-ons on Scoot's portal.</div>
+              <div class="tip"><strong>Schedule:</strong> Wed Dec 16 (11am) → Return Wed Dec 30 (Midday).</div>
+              <div class="tip"><strong>Baggage:</strong> Budget buffer for checked baggage add-ons on Scoot.</div>
             </td>
           </tr>
           <tr>
-            <td>
-              <div class="mode-label">🚆 KTM Train</div>
-              <div class="mode-sub">Shuttle + ETS</div>
-            </td>
-            <td>
-              <div class="cost">SGD 170–240</div>
-              <div class="cost-sub">~SGD 34–48/pax</div>
-            </td>
+            <td><div class="mode-label">🚆 KTM Train</div><div class="mode-sub">Shuttle + ETS</div></td>
+            <td><div class="cost">SGD 170–240</div><div class="cost-sub">~SGD 34–48/pax</div></td>
             <td>7–8 hours<br><span class="cost-sub">5-min shuttle + 6.5h ETS</span></td>
+            <td><a href="https://shuttleonline.ktmb.com.my" target="_blank">Shuttle Tebrau</a><br><a href="https://online.ktmb.com.my" target="_blank">ETS Booking</a></td>
             <td>
-              <a href="https://shuttleonline.ktmb.com.my" target="_blank">Shuttle Tebrau</a><br>
-              <a href="https://online.ktmb.com.my" target="_blank">ETS Booking</a>
-            </td>
-            <td>
-              <div class="tip"><strong>① Shuttle Tebrau (SG↔JB):</strong> Opens 30 days before travel (~Nov 16, 2026) at 8:30am SGT. Weekend slots sell out in hours.</div>
-              <div class="tip"><strong>② ETS (JB↔Ipoh):</strong> Normally opens ~June 30, 2026 (6 months ahead), but Dec 2026 dates currently TBA due to Gemas-JB track project.</div>
-              <div class="tip"><strong>Monitor:</strong> <a href="https://railtravelstation.com/ktm-train-tickets-2026/" target="_blank">RailTravel Station</a> for announcements.</div>
+              <div class="tip"><strong>① Shuttle Tebrau:</strong> Opens ~Nov 16, 2026 at 8:30am SGT.</div>
+              <div class="tip"><strong>② ETS (JB↔Ipoh):</strong> Normally ~June 30, 2026. Dec dates TBA.</div>
+              <div class="tip"><strong>Monitor:</strong> <a href="https://railtravelstation.com/ktm-train-tickets-2026/" target="_blank">RailTravel Station</a></div>
             </td>
           </tr>
           <tr>
-            <td>
-              <div class="mode-label">🚗 Self-Driving</div>
-              <div class="mode-sub">Mercedes GLB</div>
-            </td>
-            <td>
-              <div class="cost">SGD 250–350</div>
-              <div class="cost-sub">Fuel + tolls</div>
-            </td>
+            <td><div class="mode-label">🚗 Self-Driving</div><div class="mode-sub">Mercedes GLB</div></td>
+            <td><div class="cost">SGD 250–350</div><div class="cost-sub">Fuel + tolls</div></td>
             <td>~5.5–6 hours<br><span class="cost-sub">Clear run</span></td>
             <td><span class="cost-sub">N/A — own vehicle</span></td>
-            <td>
-              <div class="tip"><strong>Mid-Week Advantage:</strong> Wednesday travel = clear Tuas Second Link, minimal highway congestion, saving up to 2 hours vs weekends.</div>
-            </td>
+            <td><div class="tip"><strong>Mid-Week Advantage:</strong> Wednesday = clear Tuas Second Link, up to 2hr saved vs weekends.</div></td>
           </tr>
         </tbody>
       </table>
@@ -371,42 +239,69 @@
           </div>
         </div>
       </div>
-      <div id="connError" class="conn-error" style="display:none"></div>
+      <div id="connError" class="conn-error"></div>
       <div class="chat-messages" id="chatMessages">
         <div class="empty-state" id="emptyState">
           <div class="icon">🗺️</div>
-          Start planning together — pick your name above and type below.
+          Pick your name above. Use <strong>Send</strong> to chat, or <strong>Ask AI</strong> for trip advice.
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
         </div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="Pick your name above first..." disabled>
-        <button id="sendBtn" disabled>Send</button>
+        <button class="btn-send" id="sendBtn" disabled>Send</button>
+        <button class="btn-ai" id="aiBtn" disabled>Ask AI ✨</button>
       </div>
     </div>
   </section>
-
 </div>
 
 <script>
 (function() {
-  // ---- State ----
+  var SUPABASE_URL = 'https://abxcfllvfuoasizuvpft.supabase.co';
+  var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFieGNmbGx2ZnVvYXNpenV2cGZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NzMzOTYsImV4cCI6MjA5NzE0OTM5Nn0.dk89iQCXzYswbOi1pkginkZjfQwA3SF7FRrKVHRdfNU';
+  var AI_ENDPOINT = SUPABASE_URL + '/functions/v1/trip-ai';
+
   var currentUser = '';
   var messages = [];
-  var sb = null;
-  var connected = false;
+  var aiLoading = false;
+  var lastId = 0;
+  var pollTimer = null;
 
-  // ---- DOM refs ----
   var btnJames = document.getElementById('btnJames');
   var btnWife = document.getElementById('btnWife');
   var chatInput = document.getElementById('chatInput');
   var sendBtn = document.getElementById('sendBtn');
+  var aiBtn = document.getElementById('aiBtn');
   var chatMessages = document.getElementById('chatMessages');
   var emptyState = document.getElementById('emptyState');
   var statusDot = document.getElementById('statusDot');
   var statusText = document.getElementById('statusText');
   var connError = document.getElementById('connError');
+  var typingIndicator = document.getElementById('typingIndicator');
 
-  // ---- User Selection (works without Supabase) ----
+  // --- Supabase REST helpers ---
+  function sbHeaders(method) {
+    var h = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' };
+    if (method === 'POST') h['Prefer'] = 'return=representation';
+    return h;
+  }
+
+  async function sbFetch(path, opts) {
+    opts = opts || {};
+    var res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+      method: opts.method || 'GET',
+      headers: sbHeaders(opts.method || 'GET'),
+      body: opts.body || undefined
+    });
+    if (!res.ok) throw new Error('Supabase ' + res.status);
+    var text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  // --- User selection ---
   btnJames.addEventListener('click', function() { setUser('James'); });
   btnWife.addEventListener('click', function() { setUser('Wife'); });
 
@@ -414,150 +309,156 @@
     currentUser = name;
     btnJames.className = 'name-btn' + (name === 'James' ? ' active-james' : '');
     btnWife.className = 'name-btn' + (name === 'Wife' ? ' active-wife' : '');
-    chatInput.placeholder = 'Type a message...';
+    chatInput.placeholder = 'Type a message or question for AI...';
     chatInput.disabled = false;
     sendBtn.disabled = false;
+    aiBtn.disabled = false;
     chatInput.focus();
     renderMessages();
   }
 
-  // ---- Rendering ----
-  function escapeHtml(text) {
-    var d = document.createElement('div');
-    d.textContent = text;
-    return d.innerHTML;
-  }
+  // --- Rendering ---
+  function escapeHtml(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
   function renderMessages() {
+    var existing = chatMessages.querySelectorAll('.msg');
+    existing.forEach(function(el) { el.remove(); });
+
     if (messages.length === 0) {
       emptyState.style.display = '';
-      return;
+    } else {
+      emptyState.style.display = 'none';
     }
-    emptyState.style.display = 'none';
 
-    var html = '';
     for (var i = 0; i < messages.length; i++) {
       var m = messages[i];
-      var isMe = m.sender === currentUser;
+      var div = document.createElement('div');
       var t = new Date(m.created_at);
       var timeStr = t.toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      var senderClass = m.sender === 'James' ? 'james' : 'wife';
-      html += '<div class="msg ' + (isMe ? 'mine ' + senderClass : 'theirs') + '">' +
-        '<div class="msg-sender">' + escapeHtml(m.sender) + '</div>' +
-        escapeHtml(m.message) +
-        '<div class="msg-meta">' + timeStr + '</div>' +
-        '</div>';
+
+      if (m.sender === 'AI') {
+        div.className = 'msg ai-msg';
+        div.innerHTML = '<div class="msg-sender">🤖 AI Assistant</div><div class="ai-content">' + escapeHtml(m.message) + '</div><div class="msg-meta">' + timeStr + '</div>';
+      } else {
+        var isMe = m.sender === currentUser;
+        var sc = m.sender === 'James' ? 'james' : 'wife';
+        div.className = 'msg ' + (isMe ? 'mine ' + sc : 'theirs');
+        div.innerHTML = '<div class="msg-sender">' + escapeHtml(m.sender) + '</div>' + escapeHtml(m.message) + '<div class="msg-meta">' + timeStr + '</div>';
+      }
+      chatMessages.insertBefore(div, typingIndicator);
     }
-    // Replace content but keep empty state hidden
-    chatMessages.innerHTML = '<div class="empty-state" id="emptyState" style="display:none"><div class="icon">🗺️</div>Start planning together.</div>' + html;
-    emptyState = document.getElementById('emptyState');
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  // ---- Send (Enter key + button) ----
-  chatInput.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') sendMessage();
-  });
-  sendBtn.addEventListener('click', function() { sendMessage(); });
+  // --- Send & AI ---
+  chatInput.addEventListener('keydown', function(e) { if (e.key === 'Enter' && !e.shiftKey) sendMessage(); });
+  sendBtn.addEventListener('click', sendMessage);
+  aiBtn.addEventListener('click', askAI);
 
-  function sendMessage() {
+  async function insertMsg(sender, text) {
+    try {
+      var rows = await sbFetch('trip_chat_messages', {
+        method: 'POST',
+        body: JSON.stringify({ sender: sender, message: text })
+      });
+      if (rows && rows[0]) {
+        lastId = Math.max(lastId, rows[0].id);
+        return rows[0];
+      }
+    } catch(e) {}
+    return { sender: sender, message: text, created_at: new Date().toISOString() };
+  }
+
+  async function sendMessage() {
     var text = chatInput.value.trim();
-    if (!text) return;
-    if (!currentUser) {
-      alert('Pick your name first — James or Wife');
-      return;
-    }
+    if (!text || !currentUser) { if (!currentUser) alert('Pick your name first'); return; }
+    chatInput.value = '';
+    var row = await insertMsg(currentUser, text);
+    messages.push(row);
+    renderMessages();
+    chatInput.focus();
+  }
 
-    if (!sb || !connected) {
-      // Offline fallback: just add to local messages
-      var localMsg = { sender: currentUser, message: text, created_at: new Date().toISOString() };
-      messages.push(localMsg);
-      chatInput.value = '';
-      renderMessages();
-      return;
-    }
-
-    sendBtn.disabled = true;
+  async function askAI() {
+    var text = chatInput.value.trim();
+    if (!text || !currentUser || aiLoading) return;
     chatInput.value = '';
 
-    sb.from('trip_chat_messages')
-      .insert({ sender: currentUser, message: text })
-      .then(function(res) {
-        sendBtn.disabled = false;
-        if (res.error) {
-          console.error('Send error:', res.error);
-          chatInput.value = text;
-        }
-        chatInput.focus();
-      })
-      .catch(function(err) {
-        sendBtn.disabled = false;
-        chatInput.value = text;
-        console.error('Send error:', err);
-      });
-  }
+    var userRow = await insertMsg(currentUser, text);
+    messages.push(userRow);
+    renderMessages();
 
-  // ---- Supabase Init (deferred, error-tolerant) ----
-  function initSupabase() {
-    var SUPABASE_URL = 'https://abxcfllvfuoasizuvpft.supabase.co';
-    var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFieGNmbGx2ZnVvYXNpenV2cGZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NzMzOTYsImV4cCI6MjA5NzE0OTM5Nn0.dk89iQCXzYswbOi1pkginkZjfQwA3SF7FRrKVHRdfNU';
+    aiLoading = true;
+    aiBtn.disabled = true;
+    aiBtn.textContent = 'Thinking...';
+    typingIndicator.classList.add('visible');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
 
     try {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    } catch(e) {
-      showOffline('Could not connect to Supabase. Chat works locally only.');
-      return;
-    }
-
-    // Load existing messages
-    sb.from('trip_chat_messages')
-      .select('*')
-      .order('created_at', { ascending: true })
-      .then(function(res) {
-        if (!res.error && res.data) {
-          messages = res.data;
-          renderMessages();
-        }
-      })
-      .catch(function() {});
-
-    // Subscribe to realtime
-    sb.channel('trip-chat')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'trip_chat_messages' }, function(payload) {
-        messages.push(payload.new);
-        renderMessages();
-      })
-      .subscribe(function(status) {
-        if (status === 'SUBSCRIBED') {
-          connected = true;
-          statusDot.style.background = '#4CAF50';
-          statusText.textContent = 'Live';
-          connError.style.display = 'none';
-        } else if (status === 'CHANNEL_ERROR') {
-          showOffline('Realtime connection lost. Messages may be delayed.');
-        }
+      var res = await fetch(AI_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SUPABASE_KEY },
+        body: JSON.stringify({ message: text, recent: messages })
       });
+      var data = await res.json();
+
+      if (data.error) {
+        var aiRow2 = await insertMsg('AI', 'Error: ' + data.error);
+        messages.push(aiRow2);
+      } else {
+        var aiRow = await insertMsg('AI', data.reply);
+        messages.push(aiRow);
+      }
+    } catch(err) {
+      messages.push({ sender: 'AI', message: 'Could not connect to AI. Please try again.', created_at: new Date().toISOString() });
+    } finally {
+      aiLoading = false;
+      aiBtn.disabled = false;
+      aiBtn.textContent = 'Ask AI ✨';
+      typingIndicator.classList.remove('visible');
+      renderMessages();
+    }
   }
 
-  function showOffline(msg) {
-    statusDot.style.background = '#FF9800';
-    statusText.textContent = 'Offline';
-    connError.textContent = msg;
-    connError.style.display = '';
+  // --- Init & Polling ---
+  async function loadAll() {
+    try {
+      var data = await sbFetch('trip_chat_messages?select=*&order=created_at.asc');
+      if (data) {
+        messages = data;
+        if (data.length > 0) lastId = data[data.length - 1].id;
+        renderMessages();
+      }
+      statusDot.style.background = '#4CAF50';
+      statusText.textContent = 'Live';
+      connError.style.display = 'none';
+    } catch(e) {
+      statusDot.style.background = '#FF9800';
+      statusText.textContent = 'Offline';
+      connError.textContent = 'Could not connect to database. Chat works locally.';
+      connError.style.display = '';
+    }
   }
 
-  // ---- Load Supabase library dynamically ----
-  var script = document.createElement('script');
-  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
-  script.onload = function() {
-    initSupabase();
-  };
-  script.onerror = function() {
-    showOffline('Could not load chat library. Download this file and open in your browser for full functionality.');
-    statusDot.style.background = '#FF9800';
-    statusText.textContent = 'Offline';
-  };
-  document.head.appendChild(script);
+  async function poll() {
+    try {
+      var data = await sbFetch('trip_chat_messages?select=*&order=created_at.asc&id=gt.' + lastId);
+      if (data && data.length > 0) {
+        var ids = {};
+        messages.forEach(function(m) { if (m.id) ids[m.id] = true; });
+        for (var i = 0; i < data.length; i++) {
+          if (!ids[data[i].id]) messages.push(data[i]);
+          lastId = Math.max(lastId, data[i].id);
+        }
+        renderMessages();
+      }
+      statusDot.style.background = '#4CAF50';
+      statusText.textContent = 'Live';
+    } catch(e) {}
+  }
+
+  loadAll();
+  pollTimer = setInterval(poll, 4000);
 })();
 </script>
 </body>
