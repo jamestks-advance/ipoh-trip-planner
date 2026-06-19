@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ipoh Dec 2026 — Trip Planner</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root {
     --bg: #FAF8F5;
@@ -36,7 +35,6 @@
     padding: 2rem 1.5rem 3rem;
   }
 
-  /* Header */
   header {
     text-align: center;
     margin-bottom: 2.5rem;
@@ -63,7 +61,6 @@
     color: var(--text-muted);
   }
 
-  /* Table */
   .table-section h2 {
     font-family: 'Fraunces', serif;
     font-size: 1.25rem;
@@ -156,8 +153,8 @@
   .status-dot {
     width: 8px; height: 8px;
     border-radius: 50%;
-    background: #4CAF50;
     display: inline-block;
+    background: #FF9800;
   }
   .status-text {
     font-size: 0.75rem;
@@ -186,7 +183,6 @@
     border-color: var(--bubble-wife);
     color: #fff;
   }
-
   .chat-messages {
     flex: 1;
     overflow-y: auto;
@@ -212,7 +208,6 @@
     font-size: 0.75rem;
     margin-bottom: 0.15rem;
   }
-
   .msg.mine {
     align-self: flex-end;
     border-bottom-right-radius: 4px;
@@ -221,7 +216,6 @@
   .msg.mine .msg-meta { color: rgba(255,255,255,0.65); }
   .msg.mine.james { background: var(--bubble-james); }
   .msg.mine.wife { background: var(--bubble-wife); }
-
   .msg.theirs {
     background: var(--bubble-theirs);
     color: var(--text);
@@ -229,7 +223,6 @@
     border-bottom-left-radius: 4px;
   }
   .msg.theirs .msg-meta { color: var(--text-muted); }
-
   .chat-input-row {
     padding: 0.75rem 1rem;
     border-top: 1px solid var(--border);
@@ -263,7 +256,6 @@
   }
   .chat-input-row button:hover { opacity: 0.85; }
   .chat-input-row button:disabled { opacity: 0.4; cursor: not-allowed; }
-
   .empty-state {
     text-align: center;
     color: var(--text-muted);
@@ -272,6 +264,15 @@
     padding: 2rem;
   }
   .empty-state .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+  .conn-error {
+    background: #FFF3E0;
+    color: #E65100;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    text-align: center;
+    border-bottom: 1px solid #FFE0B2;
+  }
 
   @media (max-width: 640px) {
     .page { padding: 1.25rem 1rem 2rem; }
@@ -305,9 +306,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>
-              <div class="mode-label">✈️ Flights (Scoot)</div>
-            </td>
+            <td><div class="mode-label">✈️ Flights (Scoot)</div></td>
             <td>
               <div class="cost">SGD 1,540</div>
               <div class="cost-sub">~SGD 308/pax</div>
@@ -365,13 +364,14 @@
         <h2>Trip Planning Chat 💬</h2>
         <div class="header-right">
           <span class="status-dot" id="statusDot"></span>
-          <span class="status-text" id="statusText">Connected</span>
+          <span class="status-text" id="statusText">Loading...</span>
           <div class="name-picker">
-            <button class="name-btn" id="btnJames" onclick="setUser('James')">James</button>
-            <button class="name-btn" id="btnWife" onclick="setUser('Wife')">Wife</button>
+            <button class="name-btn" id="btnJames">James</button>
+            <button class="name-btn" id="btnWife">Wife</button>
           </div>
         </div>
       </div>
+      <div id="connError" class="conn-error" style="display:none"></div>
       <div class="chat-messages" id="chatMessages">
         <div class="empty-state" id="emptyState">
           <div class="icon">🗺️</div>
@@ -379,8 +379,8 @@
         </div>
       </div>
       <div class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
-        <button id="sendBtn" onclick="sendMessage()">Send</button>
+        <input type="text" id="chatInput" placeholder="Pick your name above first..." disabled>
+        <button id="sendBtn" disabled>Send</button>
       </div>
     </div>
   </section>
@@ -388,117 +388,177 @@
 </div>
 
 <script>
-  const SUPABASE_URL = 'https://abxcfllvfuoasizuvpft.supabase.co';
-  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFieGNmbGx2ZnVvYXNpenV2cGZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NzMzOTYsImV4cCI6MjA5NzE0OTM5Nn0.dk89iQCXzYswbOi1pkginkZjfQwA3SF7FRrKVHRdfNU';
+(function() {
+  // ---- State ----
+  var currentUser = '';
+  var messages = [];
+  var sb = null;
+  var connected = false;
 
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // ---- DOM refs ----
+  var btnJames = document.getElementById('btnJames');
+  var btnWife = document.getElementById('btnWife');
+  var chatInput = document.getElementById('chatInput');
+  var sendBtn = document.getElementById('sendBtn');
+  var chatMessages = document.getElementById('chatMessages');
+  var emptyState = document.getElementById('emptyState');
+  var statusDot = document.getElementById('statusDot');
+  var statusText = document.getElementById('statusText');
+  var connError = document.getElementById('connError');
 
-  let currentUser = localStorage.getItem('ipoh-user') || '';
-  let messages = [];
+  // ---- User Selection (works without Supabase) ----
+  btnJames.addEventListener('click', function() { setUser('James'); });
+  btnWife.addEventListener('click', function() { setUser('Wife'); });
 
-  // Init user buttons
   function setUser(name) {
     currentUser = name;
-    localStorage.setItem('ipoh-user', name);
-    document.getElementById('btnJames').className = 'name-btn' + (name === 'James' ? ' active-james' : '');
-    document.getElementById('btnWife').className = 'name-btn' + (name === 'Wife' ? ' active-wife' : '');
+    btnJames.className = 'name-btn' + (name === 'James' ? ' active-james' : '');
+    btnWife.className = 'name-btn' + (name === 'Wife' ? ' active-wife' : '');
+    chatInput.placeholder = 'Type a message...';
+    chatInput.disabled = false;
+    sendBtn.disabled = false;
+    chatInput.focus();
     renderMessages();
   }
 
+  // ---- Rendering ----
   function escapeHtml(text) {
-    const d = document.createElement('div');
+    var d = document.createElement('div');
     d.textContent = text;
     return d.innerHTML;
   }
 
   function renderMessages() {
-    const container = document.getElementById('chatMessages');
     if (messages.length === 0) {
-      document.getElementById('emptyState').style.display = '';
+      emptyState.style.display = '';
       return;
     }
-    const emptyEl = document.getElementById('emptyState');
-    if (emptyEl) emptyEl.style.display = 'none';
+    emptyState.style.display = 'none';
 
-    // Keep only message elements
-    const html = messages.map(m => {
-      const isMe = m.sender === currentUser;
-      const t = new Date(m.created_at);
-      const timeStr = t.toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      const senderClass = m.sender === 'James' ? 'james' : 'wife';
-      return `<div class="msg ${isMe ? 'mine ' + senderClass : 'theirs'}">
-        <div class="msg-sender">${escapeHtml(m.sender)}</div>
-        ${escapeHtml(m.message)}
-        <div class="msg-meta">${timeStr}</div>
-      </div>`;
-    }).join('');
-
-    // Preserve empty state element but hide it
-    container.innerHTML = `<div class="empty-state" id="emptyState" style="display:none"><div class="icon">🗺️</div>Start planning together — pick your name above and type below.</div>` + html;
-    container.scrollTop = container.scrollHeight;
+    var html = '';
+    for (var i = 0; i < messages.length; i++) {
+      var m = messages[i];
+      var isMe = m.sender === currentUser;
+      var t = new Date(m.created_at);
+      var timeStr = t.toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      var senderClass = m.sender === 'James' ? 'james' : 'wife';
+      html += '<div class="msg ' + (isMe ? 'mine ' + senderClass : 'theirs') + '">' +
+        '<div class="msg-sender">' + escapeHtml(m.sender) + '</div>' +
+        escapeHtml(m.message) +
+        '<div class="msg-meta">' + timeStr + '</div>' +
+        '</div>';
+    }
+    // Replace content but keep empty state hidden
+    chatMessages.innerHTML = '<div class="empty-state" id="emptyState" style="display:none"><div class="icon">🗺️</div>Start planning together.</div>' + html;
+    emptyState = document.getElementById('emptyState');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  async function loadMessages() {
-    const { data, error } = await supabase
-      .from('trip_chat_messages')
-      .select('*')
-      .order('created_at', { ascending: true });
+  // ---- Send (Enter key + button) ----
+  chatInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+  sendBtn.addEventListener('click', function() { sendMessage(); });
 
-    if (!error && data) {
-      messages = data;
+  function sendMessage() {
+    var text = chatInput.value.trim();
+    if (!text) return;
+    if (!currentUser) {
+      alert('Pick your name first — James or Wife');
+      return;
+    }
+
+    if (!sb || !connected) {
+      // Offline fallback: just add to local messages
+      var localMsg = { sender: currentUser, message: text, created_at: new Date().toISOString() };
+      messages.push(localMsg);
+      chatInput.value = '';
       renderMessages();
-    }
-  }
-
-  async function sendMessage() {
-    const input = document.getElementById('chatInput');
-    const text = input.value.trim();
-    if (!text || !currentUser) {
-      if (!currentUser) alert('Pick your name first (James or Wife)');
       return;
     }
 
-    const btn = document.getElementById('sendBtn');
-    btn.disabled = true;
-    input.value = '';
+    sendBtn.disabled = true;
+    chatInput.value = '';
 
-    const { error } = await supabase
-      .from('trip_chat_messages')
-      .insert({ sender: currentUser, message: text });
-
-    btn.disabled = false;
-    if (error) {
-      console.error('Send error:', error);
-      input.value = text;
-    }
-    input.focus();
+    sb.from('trip_chat_messages')
+      .insert({ sender: currentUser, message: text })
+      .then(function(res) {
+        sendBtn.disabled = false;
+        if (res.error) {
+          console.error('Send error:', res.error);
+          chatInput.value = text;
+        }
+        chatInput.focus();
+      })
+      .catch(function(err) {
+        sendBtn.disabled = false;
+        chatInput.value = text;
+        console.error('Send error:', err);
+      });
   }
 
-  // Realtime subscription
-  function subscribeToChat() {
-    supabase
-      .channel('trip-chat')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'trip_chat_messages' }, (payload) => {
+  // ---- Supabase Init (deferred, error-tolerant) ----
+  function initSupabase() {
+    var SUPABASE_URL = 'https://abxcfllvfuoasizuvpft.supabase.co';
+    var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFieGNmbGx2ZnVvYXNpenV2cGZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NzMzOTYsImV4cCI6MjA5NzE0OTM5Nn0.dk89iQCXzYswbOi1pkginkZjfQwA3SF7FRrKVHRdfNU';
+
+    try {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    } catch(e) {
+      showOffline('Could not connect to Supabase. Chat works locally only.');
+      return;
+    }
+
+    // Load existing messages
+    sb.from('trip_chat_messages')
+      .select('*')
+      .order('created_at', { ascending: true })
+      .then(function(res) {
+        if (!res.error && res.data) {
+          messages = res.data;
+          renderMessages();
+        }
+      })
+      .catch(function() {});
+
+    // Subscribe to realtime
+    sb.channel('trip-chat')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'trip_chat_messages' }, function(payload) {
         messages.push(payload.new);
         renderMessages();
       })
-      .subscribe((status) => {
-        const dot = document.getElementById('statusDot');
-        const txt = document.getElementById('statusText');
+      .subscribe(function(status) {
         if (status === 'SUBSCRIBED') {
-          dot.style.background = '#4CAF50';
-          txt.textContent = 'Live';
-        } else {
-          dot.style.background = '#FF9800';
-          txt.textContent = 'Connecting...';
+          connected = true;
+          statusDot.style.background = '#4CAF50';
+          statusText.textContent = 'Live';
+          connError.style.display = 'none';
+        } else if (status === 'CHANNEL_ERROR') {
+          showOffline('Realtime connection lost. Messages may be delayed.');
         }
       });
   }
 
-  // Init
-  if (currentUser) setUser(currentUser);
-  loadMessages();
-  subscribeToChat();
+  function showOffline(msg) {
+    statusDot.style.background = '#FF9800';
+    statusText.textContent = 'Offline';
+    connError.textContent = msg;
+    connError.style.display = '';
+  }
+
+  // ---- Load Supabase library dynamically ----
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  script.onload = function() {
+    initSupabase();
+  };
+  script.onerror = function() {
+    showOffline('Could not load chat library. Download this file and open in your browser for full functionality.');
+    statusDot.style.background = '#FF9800';
+    statusText.textContent = 'Offline';
+  };
+  document.head.appendChild(script);
+})();
 </script>
 </body>
 </html>
