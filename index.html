@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ipoh Dec 2026 — Trip Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --border: #E8E4DF;
+    --text: #2C2925;
+    --text-muted: #8A857E;
+    --accent: #2D6A4F;
+    --accent-light: #EDF5F0;
+    --bubble-james: #2D6A4F;
+    --bubble-wife: #6B5B95;
+    --bubble-theirs: #E8E4DF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  header .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  header .dates {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Table */
+  .table-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 2.5rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    min-width: 760px;
+  }
+  thead th {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 11px 0 0 0; }
+  thead th:last-child { border-radius: 0 11px 0 0; }
+  tbody td {
+    padding: 1rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .mode-label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.15rem;
+  }
+  .mode-sub { font-size: 0.8rem; color: var(--text-muted); }
+  .cost { font-weight: 700; font-size: 1rem; color: var(--accent); }
+  .cost-sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
+  .tip { margin-bottom: 0.5rem; }
+  .tip:last-child { margin-bottom: 0; }
+  .tip strong { color: var(--text); }
+  td a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+  }
+  td a:hover { border-bottom-style: solid; }
+
+  /* Chat */
+  .chat-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+  }
+  .chat-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chat-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4CAF50;
+    display: inline-block;
+  }
+  .status-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .name-picker { display: flex; gap: 0.35rem; }
+  .name-btn {
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text-muted);
+  }
+  .name-btn.active-james {
+    background: var(--bubble-james);
+    border-color: var(--bubble-james);
+    color: #fff;
+  }
+  .name-btn.active-wife {
+    background: var(--bubble-wife);
+    border-color: var(--bubble-wife);
+    color: #fff;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .msg {
+    max-width: 75%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 16px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    word-wrap: break-word;
+  }
+  .msg .msg-meta {
+    font-size: 0.7rem;
+    margin-top: 0.25rem;
+  }
+  .msg-sender {
+    font-weight: 600;
+    font-size: 0.75rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .msg.mine {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    color: #fff;
+  }
+  .msg.mine .msg-meta { color: rgba(255,255,255,0.65); }
+  .msg.mine.james { background: var(--bubble-james); }
+  .msg.mine.wife { background: var(--bubble-wife); }
+
+  .msg.theirs {
+    background: var(--bubble-theirs);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg.theirs .msg-meta { color: var(--text-muted); }
+
+  .chat-input-row {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.5rem;
+    background: var(--bg);
+  }
+  .chat-input-row input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 0.6rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .chat-input-row input:focus { border-color: var(--accent); }
+  .chat-input-row button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 0 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .chat-input-row button:hover { opacity: 0.85; }
+  .chat-input-row button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: auto;
+    padding: 2rem;
+  }
+  .empty-state .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+  @media (max-width: 640px) {
+    .page { padding: 1.25rem 1rem 2rem; }
+    header h1 { font-size: 1.5rem; }
+    .chat-section { height: 440px; }
+    .msg { max-width: 85%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">Family Trip · 5 Passengers</div>
+    <h1>Ipoh, December 2026</h1>
+    <div class="dates">Wed 16 Dec → Wed 30 Dec · 14 nights</div>
+  </header>
+
+  <section class="table-section">
+    <h2>Journey Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Transport</th>
+            <th>Cost (Round-Trip)</th>
+            <th>Travel Time</th>
+            <th>Booking Links</th>
+            <th>Tips & Timing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="mode-label">✈️ Flights (Scoot)</div>
+            </td>
+            <td>
+              <div class="cost">SGD 1,540</div>
+              <div class="cost-sub">~SGD 308/pax</div>
+            </td>
+            <td>1h 15m<br><span class="cost-sub">Excludes ~2.5h airport transit</span></td>
+            <td><a href="https://www.google.com/travel/flights" target="_blank">Google Flights</a></td>
+            <td>
+              <div class="tip"><strong>Schedule:</strong> Wed Dec 16 (11am) → Return Wed Dec 30 (Midday). Perfect for standard hotel check-in/out.</div>
+              <div class="tip"><strong>Baggage:</strong> Budget buffer for checked baggage add-ons on Scoot's portal.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="mode-label">🚆 KTM Train</div>
+              <div class="mode-sub">Shuttle + ETS</div>
+            </td>
+            <td>
+              <div class="cost">SGD 170–240</div>
+              <div class="cost-sub">~SGD 34–48/pax</div>
+            </td>
+            <td>7–8 hours<br><span class="cost-sub">5-min shuttle + 6.5h ETS</span></td>
+            <td>
+              <a href="https://shuttleonline.ktmb.com.my" target="_blank">Shuttle Tebrau</a><br>
+              <a href="https://online.ktmb.com.my" target="_blank">ETS Booking</a>
+            </td>
+            <td>
+              <div class="tip"><strong>① Shuttle Tebrau (SG↔JB):</strong> Opens 30 days before travel (~Nov 16, 2026) at 8:30am SGT. Weekend slots sell out in hours.</div>
+              <div class="tip"><strong>② ETS (JB↔Ipoh):</strong> Normally opens ~June 30, 2026 (6 months ahead), but Dec 2026 dates currently TBA due to Gemas-JB track project.</div>
+              <div class="tip"><strong>Monitor:</strong> <a href="https://railtravelstation.com/ktm-train-tickets-2026/" target="_blank">RailTravel Station</a> for announcements.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="mode-label">🚗 Self-Driving</div>
+              <div class="mode-sub">Mercedes GLB</div>
+            </td>
+            <td>
+              <div class="cost">SGD 250–350</div>
+              <div class="cost-sub">Fuel + tolls</div>
+            </td>
+            <td>~5.5–6 hours<br><span class="cost-sub">Clear run</span></td>
+            <td><span class="cost-sub">N/A — own vehicle</span></td>
+            <td>
+              <div class="tip"><strong>Mid-Week Advantage:</strong> Wednesday travel = clear Tuas Second Link, minimal highway congestion, saving up to 2 hours vs weekends.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="chat-section">
+      <div class="chat-header">
+        <h2>Trip Planning Chat 💬</h2>
+        <div class="header-right">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Connected</span>
+          <div class="name-picker">
+            <button class="name-btn" id="btnJames" onclick="setUser('James')">James</button>
+            <button class="name-btn" id="btnWife" onclick="setUser('Wife')">Wife</button>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="empty-state" id="emptyState">
+          <div class="icon">🗺️</div>
+          Start planning together — pick your name above and type below.
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button id="sendBtn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://abxcfllvfuoasizuvpft.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFieGNmbGx2ZnVvYXNpenV2cGZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NzMzOTYsImV4cCI6MjA5NzE0OTM5Nn0.dk89iQCXzYswbOi1pkginkZjfQwA3SF7FRrKVHRdfNU';
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let currentUser = localStorage.getItem('ipoh-user') || '';
+  let messages = [];
+
+  // Init user buttons
+  function setUser(name) {
+    currentUser = name;
+    localStorage.setItem('ipoh-user', name);
+    document.getElementById('btnJames').className = 'name-btn' + (name === 'James' ? ' active-james' : '');
+    document.getElementById('btnWife').className = 'name-btn' + (name === 'Wife' ? ' active-wife' : '');
+    renderMessages();
+  }
+
+  function escapeHtml(text) {
+    const d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+  }
+
+  function renderMessages() {
+    const container = document.getElementById('chatMessages');
+    if (messages.length === 0) {
+      document.getElementById('emptyState').style.display = '';
+      return;
+    }
+    const emptyEl = document.getElementById('emptyState');
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    // Keep only message elements
+    const html = messages.map(m => {
+      const isMe = m.sender === currentUser;
+      const t = new Date(m.created_at);
+      const timeStr = t.toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const senderClass = m.sender === 'James' ? 'james' : 'wife';
+      return `<div class="msg ${isMe ? 'mine ' + senderClass : 'theirs'}">
+        <div class="msg-sender">${escapeHtml(m.sender)}</div>
+        ${escapeHtml(m.message)}
+        <div class="msg-meta">${timeStr}</div>
+      </div>`;
+    }).join('');
+
+    // Preserve empty state element but hide it
+    container.innerHTML = `<div class="empty-state" id="emptyState" style="display:none"><div class="icon">🗺️</div>Start planning together — pick your name above and type below.</div>` + html;
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function loadMessages() {
+    const { data, error } = await supabase
+      .from('trip_chat_messages')
+      .select('*')
+      .order('created_at', { ascending: true });
+
+    if (!error && data) {
+      messages = data;
+      renderMessages();
+    }
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text || !currentUser) {
+      if (!currentUser) alert('Pick your name first (James or Wife)');
+      return;
+    }
+
+    const btn = document.getElementById('sendBtn');
+    btn.disabled = true;
+    input.value = '';
+
+    const { error } = await supabase
+      .from('trip_chat_messages')
+      .insert({ sender: currentUser, message: text });
+
+    btn.disabled = false;
+    if (error) {
+      console.error('Send error:', error);
+      input.value = text;
+    }
+    input.focus();
+  }
+
+  // Realtime subscription
+  function subscribeToChat() {
+    supabase
+      .channel('trip-chat')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'trip_chat_messages' }, (payload) => {
+        messages.push(payload.new);
+        renderMessages();
+      })
+      .subscribe((status) => {
+        const dot = document.getElementById('statusDot');
+        const txt = document.getElementById('statusText');
+        if (status === 'SUBSCRIBED') {
+          dot.style.background = '#4CAF50';
+          txt.textContent = 'Live';
+        } else {
+          dot.style.background = '#FF9800';
+          txt.textContent = 'Connecting...';
+        }
+      });
+  }
+
+  // Init
+  if (currentUser) setUser(currentUser);
+  loadMessages();
+  subscribeToChat();
+</script>
+</body>
+</html>
